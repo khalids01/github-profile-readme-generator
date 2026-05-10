@@ -49,10 +49,9 @@ function contrastRatio(foreground, background) {
 }
 function relativeLuminance(hex) {
     const [r, g, b] = hexToRgb(hex);
-    const [R, G, B] = [r, g, b].map((channel) => {
-        const value = channel / 255;
-        return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-    });
+    const R = toLinear(r);
+    const G = toLinear(g);
+    const B = toLinear(b);
     return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 }
 function hexToRgb(hex) {
@@ -62,6 +61,10 @@ function hexToRgb(hex) {
         Number.parseInt(clean.slice(2, 4), 16),
         Number.parseInt(clean.slice(4, 6), 16),
     ];
+}
+function toLinear(channel) {
+    const value = channel / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 function escapeHtml(value) {
     return value
